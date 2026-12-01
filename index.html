@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>IronLog — Gym Tracker</title>
+  <meta name="description" content="Personal gym workout tracker with per-set logging and monthly/weekly weight and rep analysis.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1f5f9">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1120">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="IronLog">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAClklEQVR42u3bwQ0DIQwAQZpJZVd+ikh0PfAw7CBtA7bnyVoHvc/z/emMlue4BYmDFxCOXmkMFqokBAtUEoKFKQnBgpSFYCnKIrAMJRFYgLIQDF1ZBIatLAJDVhaB4SqLwFCVRmCgygIwTGURGKKyCAxPaQQGpywAQ1MagYEpC8CwlEZgUMoCMCSlERiQsgAMR2kEBiMApCIAQ1EagYEIAAkAKQbAMJRGYBACQAJAAkACQAJAAkACQLoTgCEIAAkACQAJAAkACQAJAAkACQAJAAkACQAJAAkACQAJAAkACQAJAAkACQAJAAkACYCd7XjF5ZsbAAAAYJEAAGCRAABgkQAAYJEAAGCRAABgkQAAYJEAADB0ERY5B8CpcwcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALgKgAcAAB4AAHgAAOABAIAHAAAeAAB4AADgAQCABwAAHgAAeAAAAAAAAAAAAAAAAAAAAAD4D+A/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQBHApEUC0JobAAAAYJEAAGCRAABgkQAAYJEAAGCRAABgkQAAYJEAACBdGQACQAJAAkACQAJAAkACQAJAAkACQAJAAkACQAJAAkACQAJAAkACQAJAAkACQJoG4H0GIQAkACQAJAAkACQAJAAkAKQrAUCg9PEDIAAMRABIUQAQKH38AAgAg1EZAARKHz8AygOAQOnjB0B5ABAoffwAKA8AAqWPHwDlAUCg9PFDoPzxQ6D88QOgPAAIlD5+CJQ/fgiUP34IlD9+CJQ/fhCUP3wI5PghkOMHQQ4fBDl8EOTwQZDDh0GOHgiNPvg/NbzpmBlx7SAAAAAASUVORK5CYII=">
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAClklEQVR42u3bwQ0DIQwAQZpJZVd+ikh0PfAw7CBtA7bnyVoHvc/z/emMlue4BYmDFxCOXmkMFqokBAtUEoKFKQnBgpSFYCnKIrAMJRFYgLIQDF1ZBIatLAJDVhaB4SqLwFCVRmCgygIwTGURGKKyCAxPaQQGpywAQ1MagYEpC8CwlEZgUMoCMCSlERiQsgAMR2kEBiMApCIAQ1EagYEIAAkAKQbAMJRGYBACQAJAAkACQAJAAkACQLoTgCEIAAkACQAJAAkACQAJAAkACQAJAAkACQAJAAkACQAJAAkACQAJAAkACQAJAAkACYCd7XjF5ZsbAAAAYJEAAGCRAABgkQAAYJEAAGCRAABgkQAAYJEAADB0ERY5B8CpcwcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALgKgAcAAB4AAHgAAOABAIAHAAAeAAB4AADgAQCABwAAHgAAeAAAAAAAAAAAAAAAAAAAAAD4D+A/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQBHApEUC0JobAAAAYJEAAGCRAABgkQAAYJEAAGCRAABgkQAAYJEAACBdGQACQAJAAkACQAJAAkACQAJAAkACQAJAAkACQAJAAkACQAJAAkACQAJAAkACQJoG4H0GIQAkACQAJAAkACQAJAAkAKQrAUCg9PEDIAAMRABIUQAQKH38AAgAg1EZAARKHz8AygOAQOnjB0B5ABAoffwAKA8AAqWPHwDlAUCg9PFDoPzxQ6D88QOgPAAIlD5+CJQ/fgiUP34IlD9+CJQ/fhCUP3wI5PghkOMHQQ4fBDl8EOTwQZDDh0GOHgiNPvg/NbzpmBlx7SAAAAAASUVORK5CYII=">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="app-title">IronLog</h1>
+          <p class="app-subtitle">Workout &amp; Progress Tracker</p>
+        </div>
+      </div>
+    </header>
+
+    <main id="mainContent" class="main-content" aria-live="polite"></main>
+
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button type="button" class="nav-tab is-active" data-tab="log" aria-current="page">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 8v8M8 12h8"/>
+        </svg>
+        <span>Workout</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="history">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="17" rx="2"/>
+          <path d="M8 2v4M16 2v4M3 10h18"/>
+        </svg>
+        <span>History</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="analysis">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 20h16"/>
+          <path d="M7 16v-4M12 16V8M17 16V5"/>
+        </svg>
+        <span>Analysis</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="modalRoot" class="modal-root" hidden></div>
+  <div id="toastRoot" class="toast-root" aria-live="assertive"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
